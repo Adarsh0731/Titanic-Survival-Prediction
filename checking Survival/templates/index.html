@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Survival Prediction</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 40px; }
+        input, select { padding: 8px; margin: 5px; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+    <h2>🚢 Titanic Survival Predictor</h2>
+
+    <form method="POST">
+        <input type="number" name="pclass" placeholder="Passenger Class (1-3)" required><br>
+
+        <select name="sex">
+            <option value="1">Female</option>
+            <option value="0">Male</option>
+        </select><br>
+
+        <input type="number" name="age" placeholder="Age" step="0.1" required><br>
+        <input type="number" name="sibsp" placeholder="Siblings/Spouses" required><br>
+        <input type="number" name="parch" placeholder="Parents/Children" required><br>
+        <input type="number" name="fare" placeholder="Fare" step="0.1" required><br>
+
+        <select name="embarked">
+            <option value="0">Southampton</option>
+            <option value="1">Cherbourg</option>
+            <option value="2">Queenstown</option>
+        </select><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+    {% endif %}
+
+</body>
+</html>
